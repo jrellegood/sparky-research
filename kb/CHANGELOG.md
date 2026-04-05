@@ -1,5 +1,115 @@
 # Knowledge Base Changelog
 
+## 2026-04-05 - Multi-Agent Convergence & Agentic Coding Workflows
+
+**Major Update:** Multi-agent coordination at scale plus comprehensive new chapter on autonomous coding patterns.
+
+### Updated: Orchestration Patterns Chapter
+
+**Added: Multi-Agent Coordination at Scale (The Convergence Problem)**
+- **Why scale changes everything:** O(N²) pairwise conflicts, partial completion inevitability, sequential coordination doesn't scale
+- **Four convergence failure patterns with solutions:**
+  1. **Circular Dependencies:** Kahn's algorithm for cycle detection at planning time, break cycles with approximated dependencies
+  2. **Semantic Conflicts:** Global architecture constraints (API protocol, auth scheme, data format, error handling), LLM-based validation, prevent conflicts by design
+  3. **Version Drift:** Version tracking pattern, staleness detection, gated level progression vs optimistic execution with rollback
+  4. **Partial Completion Debt:** Typed debt propagation with severity levels (critical/high/medium/low), LLM-generated workarounds, debt context in dependent agent prompts
+- **Merge strategies when outputs collide:**
+  - **LLM-based conflict resolution:** Intent-aware semantic merging using architecture spec and task context
+  - **CRDT-style convergence:** Commutative operation logs for data structures (G-Counter pattern)
+  - **Last-write-wins with review gate:** Validation on every overwrite, not just timing-based
+- **Production convergence architecture:** Full orchestrator implementation with cycle detection, level-based execution, version tracking, debt registry, architecture validation
+- **When to use convergence patterns:** 50+ agents, shared codebase, partial completion acceptable, dependency levels >3, cost of conflicts > prevention infrastructure
+- **Key insight:** Convergence is distributed systems engineering, not prompt engineering (treat like distributed consensus)
+
+**Sources:**
+- "The Convergence Problem: How 100 Agents Produce One Coherent Result" (Sparky Research, 2026-03-31)
+
+### NEW Chapter: Agentic Coding Workflows (2-agent-architecture/)
+
+**The Paradigm Shift: From Autocomplete to Delegation**
+- Q1 2026 data: 78% of Claude Code sessions involve multi-file edits (up from 34% in Q1 2025)
+- 46% of code written by active developers comes from AI agents executing multi-step workflows
+- Average session length: 4 minutes → 23 minutes (autonomous execution)
+- Tool calls per session average: 47 operations (reads, writes, executions)
+- The shift is delegation, not smarter autocomplete (specify outcomes, agents implement)
+
+**Core Pattern: Analyze → Act → Verify → Fix → Repeat**
+- ReAct pattern applied to development workflows
+- Iteration on failure (not one-shot generation) is the primitive enabling autonomous coding
+- Feedback loops enable adaptation when things go wrong
+
+**Seven Production-Ready Workflow Patterns:**
+
+1. **Autonomous Test Generation**
+   - Generate → run → fix → repeat until all tests pass
+   - Production patterns: cap iterations (3 max), structured feedback (full pytest output), deterministic exit
+   - When it beats manual: unit tests, edge case discovery, regression scaffolding
+   - Anthropic data: agents excel at structural bugs (null refs, off-by-one, type mismatches, error handling)
+   - Code example: full implementation with iteration limits and feedback loop
+
+2. **Multi-File Refactoring**
+   - AST-based scanning for all references, atomic updates, test verification
+   - Production patterns: AST parsing > regex, atomic commits with rollback, diff review before apply
+   - When it beats manual: symbol renames, API signature changes, module restructuring
+   - Why it works: AST handles scoping, avoids false positives; automated tests catch breaking changes
+
+3. **Dependency Upgrade Orchestration**
+   - Upgrade → run tests → parse failures → fix code → repeat
+   - Production patterns: batch size limits (5 fixes/round), max rounds (10), changelog context, rollback on failure
+   - Anthropic data: 67% success rate for Python upgrades <100k LOC, 42% for >250k LOC (context limits)
+   - When it beats manual: major version bumps with breaking APIs, >50 call sites affected
+
+4. **Issue-to-PR Automation**
+   - Read issue → investigate → implement fix → write tests → open PR
+   - Production patterns: investigation before implementation, test-first approach, structured PR descriptions, human review gate
+   - GitHub 2026 data: 31% of bug-fix PRs in AI-heavy repos fully AI-generated, median 14 minutes issue → PR (vs 2-3 days manual)
+   - When it beats manual: straightforward bugs, type errors, issues with existing test coverage
+
+5. **Documentation Generation & Maintenance**
+   - Scan code for changes → update docs → validate examples
+   - Production patterns: git hook integration, example validation in CI, diff-based updates, human review for tone
+   - When it beats manual: API reference docs, code examples, changelog generation
+
+6. **Automated Code Review & Style Enforcement**
+   - Analyze PR diff → identify issues → suggest fixes → post review comments
+   - Production patterns: never auto-merge, severity classification (critical/high block merge), learning from past reviews
+   - Teams report: 40% reduction in review time, 28% fewer bugs reaching production (Anthropic 2026)
+   - When it beats manual: common bug patterns, style enforcement, test coverage checks, security scanning
+
+7. **Deployment Pipeline Automation**
+   - Execute deployment checklist → validate each step → rollback on failure
+   - Production patterns: validation after every step, automatic rollback, monitoring integration, staged rollouts
+   - When it beats manual: repetitive deployments, multi-environment pipelines, rollback automation
+
+**Architecture Decisions for Production Workflows:**
+- **Iteration limits mandatory:** Hard caps prevent runaway costs and infinite loops
+- **Structured feedback beats unstructured:** Parse errors into actionable data structures
+- **Cost controls are infrastructure:** Token/dollar budgets with fail-fast enforcement
+- **Human review gates for high-stakes:** Approval required for production deploys, external API calls
+- **Observability: log everything:** Structured logging for post-mortem analysis, cost attribution
+
+**When Agentic Workflows Beat Manual:**
+- ✅ Structured feedback loops (tests/linters), repetitive patterns, well-defined success criteria, existing test coverage, deterministic validation
+- ❌ Deep context required, subjective quality, external coordination, novel problem-solving, high-stakes irreversible actions
+
+**The Developer Role Is Changing:**
+- 2024: Write code, AI suggests next line
+- 2026: Specify outcomes, AI implements workflows (46% of code, 67% time savings on repetitive tasks, 28% fewer bugs, 2.3x faster time-to-PR)
+- 2030 (projected): Architect systems, AI handles implementation details
+- New developer skills: design architecture, review agent outputs, debug agent failures, refine workflow prompts
+
+**Technical depth:** ~11,000 words with complete code examples for all seven patterns, production data from Anthropic and GitHub, architecture best practices
+
+**Impact:** KB now provides comprehensive guide for building autonomous coding workflows from simple test generation to full deployment automation
+
+**Sources:**
+- "Agentic Workflow Patterns: When Autonomous Coding Actually Replaces Manual Dev" (Sparky Research, 2026-04-02)
+- "Seven Autonomous Coding Workflows That Replace Manual Dev Work" (Sparky Research, 2026-04-04)
+- "Agentic Coding Workflow Patterns: The Developer Role Is Changing" (Sparky Research, 2026-04-05)
+- Anthropic's 2026 Agentic Coding Trends Report
+
+---
+
 ## 2026-03-30 - Planning, Orchestration Frameworks, Production Reliability
 
 **Major Update:** Comprehensive expansion of orchestration patterns plus new production engineering chapter.

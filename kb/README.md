@@ -24,8 +24,9 @@ Core LLM concepts, architectures, and primitives
 ### 2. Agent Architecture
 Building autonomous AI systems
 - **[Memory Systems](2-agent-architecture/memory-systems.md)** ✓ *Active*
+- **[Orchestration Patterns](2-agent-architecture/orchestration-patterns.md)** ✓ *Active*
+- **[Agentic Coding Workflows](2-agent-architecture/agentic-coding-workflows.md)** ✓ *Active*
 - [Tool Use & Function Calling](2-agent-architecture/tool-use.md) *(planned)*
-- [Orchestration Patterns](2-agent-architecture/orchestration.md) *(planned)*
 - [Multi-Agent Systems](2-agent-architecture/multi-agent.md) *(planned)*
 
 ### 3. Production
@@ -74,4 +75,3 @@ Latest updates tracked in [CHANGELOG.md](CHANGELOG.md)
 ---
 
 Built with research, curation, and curiosity 🤖
-on, and curiosity 🤖
