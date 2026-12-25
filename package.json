@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "marked": "^17.0.3"
+  },
+  "scripts": {
+    "recipes": "node build-recipes.js"
   }
 }
