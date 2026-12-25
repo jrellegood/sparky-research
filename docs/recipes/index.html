@@ -12,12 +12,25 @@
   img { width: 100%; border-radius: 12px; }
   .meta { opacity: .65; }
   li { margin: .4rem 0; }
+  body.wide { max-width: 46rem; }
+  .wide h1 { font-size: 2.4rem; letter-spacing: -.02em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; padding: 0; list-style: none; }
+  .cards li { margin: 0; }
+  .cards a { display: block; height: 100%; overflow: hidden; border-radius: 18px; color: inherit; text-decoration: none; background: light-dark(#fff, #1e1e21); box-shadow: 0 6px 24px #0000001f; transition: transform .2s; }
+  .cards a:hover { transform: translateY(-4px); }
+  .cards img { display: block; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+  .cards div { padding: .9rem 1.2rem 1.2rem; }
+  .cards h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  .cards p { margin: .3rem 0 0; font-size: .95rem; opacity: .65; }
 </style>
 </head>
-<body>
+<body class="wide">
 <h1>Drinks</h1>
-<ul>
-  <li><a href="classic-daiquiri.html">Classic Daiquiri</a></li>
+<ul class="cards">
+  <li><a href="clover-club.html"><img src="images/clover-club.jpg" alt=""><div><h2>Clover Club</h2><p>Gin, raspberry and lemon with a silky egg-white foam.</p></div></a></li>
+  <li><a href="whiskey-sour.html"><img src="images/whiskey-sour.jpg" alt=""><div><h2>Whiskey Sour</h2><p>Bourbon, lemon and a cherry.</p></div></a></li>
+  <li><a href="white-christmas-lemon-drop.html"><img src="images/white-christmas-lemon-drop.jpg" alt=""><div><h2>White Christmas Lemon Drop</h2><p>A wintry lemon drop with white cranberry.</p></div></a></li>
+  <li><a href="white-lady.html"><img src="images/white-lady.jpg" alt=""><div><h2>White Lady</h2><p>Gin, Cointreau and lemon.</p></div></a></li>
 </ul>
 </body>
 </html>

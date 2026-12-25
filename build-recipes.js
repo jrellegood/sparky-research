@@ -16,7 +16,7 @@ const duration = (iso) => {
   return m ? [m[1] && `${m[1]} hr`, m[2] && `${m[2]} min`].filter(Boolean).join(' ') : iso;
 };
 
-const page = (title, body, head = '') => `<!DOCTYPE html>
+const page = (title, body, head = '', className = '') => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -30,9 +30,19 @@ ${head}<style>
   img { width: 100%; border-radius: 12px; }
   .meta { opacity: .65; }
   li { margin: .4rem 0; }
+  body.wide { max-width: 46rem; }
+  .wide h1 { font-size: 2.4rem; letter-spacing: -.02em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; padding: 0; list-style: none; }
+  .cards li { margin: 0; }
+  .cards a { display: block; height: 100%; overflow: hidden; border-radius: 18px; color: inherit; text-decoration: none; background: light-dark(#fff, #1e1e21); box-shadow: 0 6px 24px #0000001f; transition: transform .2s; }
+  .cards a:hover { transform: translateY(-4px); }
+  .cards img { display: block; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+  .cards div { padding: .9rem 1.2rem 1.2rem; }
+  .cards h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  .cards p { margin: .3rem 0 0; font-size: .95rem; opacity: .65; }
 </style>
 </head>
-<body>
+<body class="${className}">
 ${body}
 </body>
 </html>
@@ -61,7 +71,7 @@ ${JSON.stringify(ld, null, 2).replace(/</g, '\\u003c')}
   const body = `<article>
 <h1>${esc(r.name)}</h1>
 <p class="meta">${meta}</p>
-${image ? `<img src="${esc(image)}" alt="${esc(r.name)}">\n` : ''}${r.description ? `<p>${esc(r.description)}</p>\n` : ''}<h2>Ingredients</h2>
+${image ? `<img src="${esc(r.image)}" alt="${esc(r.name)}">\n` : ''}${r.description ? `<p>${esc(r.description)}</p>\n` : ''}<h2>Ingredients</h2>
 ${list('ul', r.recipeIngredient)}
 <h2>Instructions</h2>
 ${list('ol', r.recipeInstructions)}
@@ -71,11 +81,12 @@ ${list('ol', r.recipeInstructions)}
 }
 
 fs.mkdirSync(OUT, { recursive: true });
-const links = fs.readdirSync(SRC).filter((f) => f.endsWith('.json')).sort().map((file) => {
+const cards = fs.readdirSync(SRC).filter((f) => f.endsWith('.json')).sort().map((file) => {
   const slug = path.basename(file, '.json');
-  const recipe = JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8'));
-  fs.writeFileSync(path.join(OUT, `${slug}.html`), render(slug, recipe));
-  return `  <li><a href="${slug}.html">${esc(recipe.name)}</a></li>`;
+  const r = JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8'));
+  fs.writeFileSync(path.join(OUT, `${slug}.html`), render(slug, r));
+  const image = r.image ? `<img src="${esc(r.image)}" alt="">` : '';
+  return `  <li><a href="${slug}.html">${image}<div><h2>${esc(r.name)}</h2><p>${esc(r.description ?? '')}</p></div></a></li>`;
 });
-fs.writeFileSync(path.join(OUT, 'index.html'), page('Drinks', `<h1>Drinks</h1>\n<ul>\n${links.join('\n')}\n</ul>`));
-console.log(`Built ${links.length} recipe(s) into docs/recipes/`);
+fs.writeFileSync(path.join(OUT, 'index.html'), page('Drinks', `<h1>Drinks</h1>\n<ul class="cards">\n${cards.join('\n')}\n</ul>`, '', 'wide'));
+console.log(`Built ${cards.length} recipe(s) into docs/recipes/`);

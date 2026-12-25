@@ -1,0 +1,17 @@
+{
+  "name": "White Christmas Lemon Drop",
+  "description": "A wintry lemon drop with white cranberry.",
+  "recipeYield": "1 drink",
+  "recipeIngredient": [
+    "2 oz vodka",
+    "1 oz white cranberry juice",
+    "1 oz lemon juice",
+    "1/2 oz simple syrup",
+    "1/2 oz orange liqueur"
+  ],
+  "recipeInstructions": [
+    "Combine ingredients in a cocktail shaker. Fill with ice. Shake for 30 seconds.",
+    "Strain into a cocktail glass."
+  ],
+  "image": "images/white-christmas-lemon-drop.jpg"
+}

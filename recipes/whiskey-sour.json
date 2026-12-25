@@ -1,0 +1,17 @@
+{
+  "name": "Whiskey Sour",
+  "description": "Bourbon, lemon and a cherry.",
+  "recipeYield": "1 drink",
+  "recipeIngredient": [
+    "2 oz bourbon",
+    "3/4 oz lemon juice",
+    "3/4 oz simple syrup",
+    "Maraschino cherry, for serving"
+  ],
+  "recipeInstructions": [
+    "Add the bourbon, lemon juice and simple syrup to a shaker with ice and shake vigorously until well chilled, about 30 seconds.",
+    "Strain into a chilled cocktail glass.",
+    "Garnish with a cherry."
+  ],
+  "image": "images/whiskey-sour.jpg"
+}

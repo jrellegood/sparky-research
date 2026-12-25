@@ -1,0 +1,17 @@
+{
+  "name": "Clover Club",
+  "description": "Gin, raspberry and lemon with a silky egg-white foam.",
+  "recipeYield": "1 drink",
+  "recipeIngredient": [
+    "2 oz gin",
+    "1/2 oz lemon juice",
+    "1/2 oz raspberry liqueur",
+    "1/2 oz simple syrup",
+    "1 egg white"
+  ],
+  "recipeInstructions": [
+    "Add the gin, lemon juice, raspberry liqueur, simple syrup and egg white to a shaker with ice and shake vigorously until well chilled, about 30 seconds.",
+    "Strain into a chilled cocktail glass."
+  ],
+  "image": "images/clover-club.jpg"
+}
